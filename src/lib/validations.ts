@@ -17,7 +17,7 @@ export const contactSchema = z.object({
     .or(z.literal(""))
     .refine((v) => !v || /^[+()\d\s.-]{6,40}$/.test(v), "Please enter a valid phone number."),
   organization: clean(120).optional().or(z.literal("")),
-  inquiry: z.enum(inquiryValues, { errorMap: () => ({ message: "Please choose an inquiry type." }) }),
+  inquiry: z.enum(inquiryValues, { error: "Please choose an inquiry type." }),
   subject: clean(150).pipe(z.string().min(3, "Please add a short subject.")),
   message: clean(5000).pipe(z.string().min(10, "Please write a message of at least 10 characters.")),
   // Spam protection
