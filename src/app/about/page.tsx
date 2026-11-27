@@ -60,13 +60,14 @@ export default function AboutPage() {
             </h2>
             <div className="mt-6 space-y-4 text-lg leading-relaxed text-muted">
               <p>
-                57 Years of Soul Music Radio is an online radio station streaming soul music from the 1940s to the
-                present. We play the timeless sounds, influential cultures and musical generations that have shaped
-                the soundtrack of our lives.
+                Welcome to 57 Years of Soul Music Radio, your 24/7 nonstop destination for retro soul from the past up
+                until the present. With zero interruptions and no talk shows to break the groove, we stream pure soul
+                straight through the clock.
               </p>
               <p>
-                From early rhythm &amp; blues to classic soul, from Quiet Storm ballads to modern Neo-Soul, our stream
-                is a living library — open to anyone, anywhere, at any hour.
+                Our rotation bridges the gap between timeless icons and hidden vinyl treasures — taking you from The
+                Supremes to the unknown, and from Beyoncé to Little Mildred. Whether it is a beloved mainstream anthem
+                or a deep crate-digging rarity, 57 Years of Soul Music Radio brings you soul music all the time, 24/7.
               </p>
             </div>
           </Reveal>

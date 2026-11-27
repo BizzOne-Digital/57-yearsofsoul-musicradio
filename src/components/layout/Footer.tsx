@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { AtSign, Mail, Phone } from "lucide-react";
+import { Instagram, Mail, Phone } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { footerServices, mainNav } from "@/data/navigation";
 import { ListenLiveButton } from "@/components/radio/ListenLiveButton";
@@ -67,9 +67,17 @@ export function Footer() {
                 {siteConfig.contact.phone}
               </a>
             </li>
-            <li className="flex items-center gap-3">
-              <AtSign className="h-4 w-4 shrink-0 text-gold" />
-              <span>{siteConfig.contact.socialHandle}</span>
+            <li>
+              <a
+                href={siteConfig.social.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-3 break-all hover:text-gold"
+              >
+                <Instagram className="h-4 w-4 shrink-0 text-gold" />
+                {siteConfig.contact.socialHandle}
+                <span className="sr-only">on Instagram (opens in a new tab)</span>
+              </a>
             </li>
           </ul>
         </div>

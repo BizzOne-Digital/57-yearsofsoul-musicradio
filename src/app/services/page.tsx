@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Check, MessageSquareQuote } from "lucide-react";
+import { ArrowRight, Check, Tag } from "lucide-react";
+import { RateCard } from "@/components/services/RateCard";
 import { PageHero } from "@/components/ui/PageHero";
 import { Reveal } from "@/components/ui/Reveal";
 import { ServiceIcon } from "@/components/ui/ServiceIcon";
@@ -31,8 +32,11 @@ export default function ServicesPage() {
         }
         intro="From our round-the-clock soul broadcast to promotional opportunities for emerging artists and businesses — here's how you can be part of Soul 57."
       >
-        <Link href="/contact" className="btn-primary">
-          Request a Quote <ArrowRight className="h-5 w-5" />
+        <a href="#rates" className="btn-primary">
+          View Advertising Rates <ArrowRight className="h-5 w-5" />
+        </a>
+        <Link href="/contact" className="btn-outline">
+          Request a Quote
         </Link>
       </PageHero>
 
@@ -46,6 +50,12 @@ export default function ServicesPage() {
               </a>
             </li>
           ))}
+          <li className="shrink-0">
+            <a href="#rates" className="inline-flex items-center gap-2 rounded-full border border-gold/50 bg-gold/10 px-4 py-2 text-sm font-semibold text-cream transition hover:bg-gold/20">
+              <Tag className="h-4 w-4 text-gold" aria-hidden />
+              Advertising Rates
+            </a>
+          </li>
         </ul>
       </nav>
 
@@ -96,23 +106,7 @@ export default function ServicesPage() {
         })}
       </div>
 
-      {/* Pricing — no fixed prices by design */}
-      <section aria-labelledby="pricing-heading" className="px-4 pb-24 sm:px-6 sm:pb-32">
-        <Reveal className="relative mx-auto max-w-5xl overflow-hidden rounded-[2rem] border border-gold/30 bg-gradient-to-br from-navy/50 via-card to-burnt/20 p-8 text-center sm:p-14">
-          <MessageSquareQuote className="mx-auto h-10 w-10 text-gold" aria-hidden />
-          <p className="eyebrow mt-5">Pricing</p>
-          <h2 id="pricing-heading" className="mx-auto mt-3 max-w-3xl font-serif text-3xl font-bold leading-tight sm:text-4xl">
-            Interested in promoting your music or business?
-          </h2>
-          <p className="mx-auto mt-4 max-w-2xl text-lg text-muted">
-            Contact us to discuss available promotional opportunities and customized pricing. Every package is shaped
-            around your goals — no one-size-fits-all rate cards.
-          </p>
-          <Link href="/contact?inquiry=advertising" className="btn-primary mt-8">
-            Request a Quote <ArrowRight className="h-5 w-5" />
-          </Link>
-        </Reveal>
-      </section>
+      <RateCard />
     </>
   );
 }

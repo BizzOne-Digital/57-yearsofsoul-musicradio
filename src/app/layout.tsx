@@ -60,6 +60,7 @@ const jsonLd = {
       logo: `${siteConfig.url}/images/logo.png`,
       email: siteConfig.contact.email,
       telephone: siteConfig.contact.phone,
+      sameAs: Object.values(siteConfig.social).filter(Boolean),
     },
     {
       "@type": "RadioStation",

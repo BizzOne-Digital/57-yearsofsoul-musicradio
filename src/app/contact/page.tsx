@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { AtSign, Mail, Phone, Radio } from "lucide-react";
+import { Instagram, Mail, Phone, Radio } from "lucide-react";
 import { PageHero } from "@/components/ui/PageHero";
 import { Reveal } from "@/components/ui/Reveal";
 import { ContactForm } from "@/components/contact/ContactForm";
@@ -18,7 +18,7 @@ export default function ContactPage() {
   const items = [
     { icon: Mail, label: "Email", value: siteConfig.contact.email, href: `mailto:${siteConfig.contact.email}` },
     { icon: Phone, label: "Phone", value: siteConfig.contact.phone, href: siteConfig.contact.phoneHref },
-    { icon: AtSign, label: "Social", value: siteConfig.contact.socialHandle },
+    { icon: Instagram, label: "Instagram", value: siteConfig.contact.socialHandle, href: siteConfig.social.instagram, external: true },
   ];
 
   return (
@@ -58,7 +58,11 @@ export default function ContactPage() {
                   return (
                     <li key={it.label}>
                       {it.href ? (
-                        <a href={it.href} className="flex items-center gap-4 rounded-xl p-2 transition hover:bg-white/5">
+                        <a
+                          href={it.href}
+                          {...("external" in it && it.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                          className="flex items-center gap-4 rounded-xl p-2 transition hover:bg-white/5"
+                        >
                           {inner}
                         </a>
                       ) : (

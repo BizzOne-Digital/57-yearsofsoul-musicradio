@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { AlertCircle, CheckCircle2, Loader2, Mail, Send } from "lucide-react";
 import { inquiryTypes, type InquiryValue } from "@/data/inquiry";
 import { siteConfig } from "@/config/site";
+import { rateCard } from "@/data/rate-card";
 import { cn } from "@/lib/utils";
 
 type Fields = {
@@ -41,8 +42,14 @@ export function ContactForm() {
 
   // Preselect inquiry type from ?inquiry= (keeps the page statically rendered)
   useEffect(() => {
-    const q = new URLSearchParams(window.location.search).get("inquiry");
-    if (q && inquiryTypes.some((t) => t.value === q)) setF((p) => ({ ...p, inquiry: q as InquiryValue }));
+    const params = new URLSearchParams(window.location.search);
+    const q = params.get("inquiry");
+    const tier = rateCard.find((t) => t.id === params.get("package"));
+    setF((p) => ({
+      ...p,
+      ...(q && inquiryTypes.some((t) => t.value === q) ? { inquiry: q as InquiryValue } : {}),
+      ...(tier ? { subject: `${tier.name} advertising package` } : {}),
+    }));
   }, []);
 
   const set = (k: keyof Fields) => (e: { target: { value: string } }) => {
