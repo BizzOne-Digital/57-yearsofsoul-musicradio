@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import { ExternalLink } from "lucide-react";
 import { useRadioPlayer } from "@/hooks/useRadioPlayer";
 import { radioConfig } from "@/config/radio";
 import { AudioEqualizer } from "@/components/radio/AudioEqualizer";
@@ -74,17 +73,8 @@ export function LiveRadioSection() {
                   </p>
                 )}
 
-                <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-5">
+                <div className="mt-6 flex flex-wrap items-center gap-4 border-t border-line pt-5">
                   <VolumeControl />
-                  <a
-                    href={radioConfig.stationUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-sm text-muted transition hover:text-gold"
-                  >
-                    <ExternalLink className="h-4 w-4" /> Open External Player
-                    <span className="sr-only">(opens in a new tab)</span>
-                  </a>
                 </div>
               </div>
             </div>

@@ -93,7 +93,7 @@ export function RadioPlayerProvider({ children }: { children: ReactNode }) {
         // Only surface errors for an active session (src cleared on pause)
         if (a.getAttribute("src")) {
           setStatus("error");
-          setError("We couldn't connect to the live stream. Please try again, or open the external player.");
+          setError("We couldn't connect to the live stream. Please try again in a moment.");
         }
       });
       a.addEventListener("stalled", () => setStatus((s) => (s === "playing" ? "connecting" : s)));
@@ -116,7 +116,7 @@ export function RadioPlayerProvider({ children }: { children: ReactNode }) {
         a.removeAttribute("src");
         a.load();
         setStatus("error");
-        setError("The stream is taking too long to respond. Please retry, or open the external player.");
+        setError("The stream is taking too long to respond. Please try again in a moment.");
       }
     }, radioConfig.connectTimeout);
     a.play().catch((e: unknown) => {
@@ -127,7 +127,7 @@ export function RadioPlayerProvider({ children }: { children: ReactNode }) {
       }
       if (e instanceof DOMException && e.name === "AbortError") return;
       setStatus("error");
-      setError("Playback could not start. Please retry, or open the external player.");
+      setError("Playback could not start. Please try again in a moment.");
     });
   }, [getAudio]);
 
@@ -182,8 +182,13 @@ export function RadioPlayerProvider({ children }: { children: ReactNode }) {
         const artist = typeof track.artist === "string" ? track.artist.trim() : "";
         const title = typeof track.title === "string" ? track.title.trim() : "";
         const song = typeof d.song === "string" ? d.song.trim() : "";
+        // Centova returns ".../covers/nocover.png" when a track has no artwork — show our own artwork instead
         const cover =
-          typeof track.imageurl === "string" && track.imageurl.startsWith("https://") ? track.imageurl : undefined;
+          typeof track.imageurl === "string" &&
+          track.imageurl.startsWith("https://") &&
+          !/\/nocover\.(png|jpe?g|gif|webp)$/i.test(track.imageurl)
+            ? track.imageurl
+            : undefined;
         setNowPlaying(artist || title || song ? { artist, title, song, cover } : null);
       } catch {
         /* keep last known metadata; fall back to station name in UI */

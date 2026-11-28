@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { ChevronDown, ChevronUp, ExternalLink, RotateCcw } from "lucide-react";
+import { ChevronDown, ChevronUp, RotateCcw } from "lucide-react";
 import { useRadioPlayer } from "@/hooks/useRadioPlayer";
 import { radioConfig } from "@/config/radio";
 import { AudioEqualizer } from "./AudioEqualizer";
@@ -80,15 +80,6 @@ export function PersistentRadioPlayer() {
                 </button>
               )}
               <VolumeControl />
-              <a
-                href={radioConfig.stationUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-sm text-muted transition hover:text-gold"
-              >
-                <ExternalLink className="h-4 w-4" /> External Player
-                <span className="sr-only">(opens in a new tab)</span>
-              </a>
             </div>
           )}
 
@@ -124,15 +115,6 @@ export function PersistentRadioPlayer() {
                 <RotateCcw className="h-4 w-4" /> Retry
               </button>
             ) : null}
-            <a
-              href={radioConfig.stationUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-gold"
-            >
-              <ExternalLink className="h-4 w-4" /> External
-              <span className="sr-only">player (opens in a new tab)</span>
-            </a>
           </div>
         )}
       </div>
