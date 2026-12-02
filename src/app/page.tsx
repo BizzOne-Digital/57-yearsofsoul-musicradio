@@ -4,6 +4,8 @@ import { StationHighlights } from "@/components/home/StationHighlights";
 import { MusicEraCarousel } from "@/components/home/MusicEraCarousel";
 import { RotationCarousel } from "@/components/home/RotationCarousel";
 import { PromoVideo } from "@/components/home/PromoVideo";
+import { AdHomepageBanner } from "@/components/ads/AdFormats";
+import { liveAdsFor } from "@/data/ads";
 import { LiveRadioSection } from "@/components/home/LiveRadioSection";
 import { AboutPreview } from "@/components/home/AboutPreview";
 import { ServicesPreview } from "@/components/home/ServicesPreview";
@@ -26,6 +28,11 @@ export default function HomePage() {
       <PromoVideo />
       <AboutPreview />
       <ServicesPreview />
+      {liveAdsFor("homepage-banner").slice(0, 1).map((ad) => (
+        <div key={ad.id} className="py-10">
+          <AdHomepageBanner ad={ad} />
+        </div>
+      ))}
       <PromoBanner
         id="artist-promo"
         image="/images/artist-promotion-banner.webp"

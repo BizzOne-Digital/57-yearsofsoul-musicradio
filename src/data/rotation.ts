@@ -10,7 +10,7 @@ export const rotationCovers: RotationCover[] = [
   { image: "/images/rotation/the-whispers.webp", artist: "The Whispers", title: "Whisper in Your Ear" },
   { image: "/images/rotation/hodges-james-smith.webp", artist: "Hodges, James & Smith", title: "What Have You Done for Love?" },
   { image: "/images/rotation/curtis-mayfield.webp", artist: "Curtis Mayfield", title: "Heartbeat" },
-  { image: "/images/rotation/three-of-love.webp", artist: "3 Of Love", title: "Newsy Neighbours" },
+  { image: "/images/rotation/three-ounces-of-love.webp", artist: "3 Ounces of Love", title: "Newsy Neighbours" },
   { image: "/images/rotation/kool-and-the-gang.webp", artist: "Kool & The Gang", title: "Icon" },
   { image: "/images/rotation/tommie-young.webp", artist: "Tommie Young", title: "Do You Still Feel the Same Way" },
   { image: "/images/rotation/soul-portrait-3.webp" },
