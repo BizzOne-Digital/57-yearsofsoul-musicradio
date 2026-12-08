@@ -17,10 +17,10 @@ export function RotationCarousel() {
             eyebrow="In Rotation"
             title={
               <>
-                From The Supremes <span className="italic text-gold">to the Unknown.</span>
+                From The Supremes <span className="italic text-gold">to Beyoncé.</span>
               </>
             }
-            intro="Mainstream anthems and deep crate-digging rarities, side by side. A taste of the records you'll hear on Soul 57."
+            intro="Mainstream anthems and deep crate-digging rarities, side by side."
           />
         </div>
       </div>
