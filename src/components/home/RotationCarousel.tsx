@@ -44,9 +44,7 @@ export function RotationCarousel() {
                   </div>
                   {c.artist && (
                     <figcaption className="mt-3 px-1">
-                      <span className="block truncate text-sm font-bold text-cream">{c.artist}</span>
-                      {c.title && <span className="block truncate text-xs text-muted">{c.title}</span>}
-                    </figcaption>
+                      <span className="block truncate text-sm font-bold text-cream">{c.artist}</span>                    </figcaption>
                   )}
                 </figure>
               </li>

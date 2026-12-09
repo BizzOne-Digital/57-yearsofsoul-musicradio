@@ -25,4 +25,4 @@ export const rotationCovers: RotationCover[] = [
 ];
 
 export const coverAlt = (c: RotationCover) =>
-  c.artist ? `Album cover: ${c.artist}${c.title ? ` — ${c.title}` : ""}` : "Classic soul album artwork from the station's rotation";
+  c.artist ? `Album cover: ${c.artist}` : "Classic soul album artwork from the station's rotation";
